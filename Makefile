@@ -19,5 +19,5 @@ docker:
 	docker build -t asynqmon .
 	docker run --rm \
 		--name asynqmon \
-		-p 8080:8080 \
+		-p 8081:8081 \
 		asynqmon --redis-addr=host.docker.internal:6379

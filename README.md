@@ -69,7 +69,7 @@ make docker
 
 ## Run the binary
 
-To use the defaults, simply run and open http://localhost:8080.
+To use the defaults, simply run and open http://localhost:8081.
 
 ```bash
 # with a binary
@@ -78,11 +78,11 @@ To use the defaults, simply run and open http://localhost:8080.
 # with a docker image
 docker run --rm \
     --name asynqmon \
-    -p 8080:8080 \
+    -p 8081:8081 \
     hibiken/asynqmon
 ```
 
-By default, Asynqmon web server listens on port `8080` and connects to a Redis server running on `127.0.0.1:6379`.
+By default, Asynqmon web server listens on port `8081` and connects to a Redis server running on `127.0.0.1:6379`.
 
 To see all available flags, run:
 
@@ -100,7 +100,7 @@ _Note_: Use `--redis-url` to specify address, db-number, and password with one f
 
 | Flag                              | Env                       | Description                                                                                                                  | Default          |
 | --------------------------------- | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ---------------- |
-| `--port`(int)                     | `PORT`                    | port number to use for web ui server                                                                                         | 8080             |
+| `--port`(int)                     | `PORT`                    | port number to use for web ui server                                                                                         | 8081             |
 | `---redis-url`(string)            | `REDIS_URL`               | URL to redis or sentinel server. See [godoc](https://pkg.go.dev/github.com/hibiken/asynq#ParseRedisURI) for supported format | ""               |
 | `--redis-addr`(string)            | `REDIS_ADDR`              | address of redis server to connect to                                                                                        | "127.0.0.1:6379" |
 | `--redis-db`(int)                 | `REDIS_DB`                | redis database number                                                                                                        | 0                |
@@ -171,11 +171,11 @@ docker run --rm \
 docker run --rm \
     --name asynqmon \
     --network dev-network \
-    -p 8080:8080 \
+    -p 8081:8081 \
     hibiken/asynqmon --redis-addr=dev-redis:6379
 ```
 
-Next, go to [localhost:8080](http://localhost:8080) and see Asynqmon dashboard:
+Next, go to [localhost:8081](http://localhost:8081) and see Asynqmon dashboard:
 
 ![Web UI Queues View](https://user-images.githubusercontent.com/11155743/114697016-07327f00-9d26-11eb-808c-0ac841dc888e.png)
 
@@ -215,8 +215,8 @@ func main() {
     // Note: We need the tailing slash when using net/http.ServeMux.
 	http.Handle(h.RootPath()+"/", h)
 
-	// Go to http://localhost:8080/monitoring to see asynqmon homepage.
-	log.Fatal(http.ListenAndServe(":8080", nil))
+	// Go to http://localhost:8081/monitoring to see asynqmon homepage.
+	log.Fatal(http.ListenAndServe(":8081", nil))
 }
 ```
 
@@ -245,10 +245,10 @@ func main() {
 
 	srv := &http.Server{
 		Handler: r,
-		Addr:    ":8080",
+		Addr:    ":8081",
 	}
 
-	// Go to http://localhost:8080/monitoring to see asynqmon homepage.
+	// Go to http://localhost:8081/monitoring to see asynqmon homepage.
 	log.Fatal(srv.ListenAndServe())
 }
 ```
@@ -277,7 +277,7 @@ func main() {
 		},
 	})
 	e.Any("/monitoring/tasks/*", echo.WrapHandler(mon))
-	e.Start(":8080")
+	e.Start(":8081")
 }
 ```
 

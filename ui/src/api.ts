@@ -3,11 +3,11 @@ import queryString from "query-string";
 
 // In production build, API server is on listening on the same port as
 // the static file server.
-// In developement, we assume that the API server is listening on port 8080.
+// In developement, we assume that the API server is listening on port 8081.
 const getBaseUrl = () =>
   process.env.NODE_ENV === "production"
     ? `${window.ROOT_PATH}/api`
-    : `http://localhost:8080${window.ROOT_PATH}/api`;
+    : `http://localhost:8081${window.ROOT_PATH}/api`;
 
 export interface ListQueuesResponse {
   queues: Queue[];
